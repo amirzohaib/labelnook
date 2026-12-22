@@ -1,0 +1,19 @@
+{
+  "name": "labelnook",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/barlow": "^5.0.0",
+    "@fontsource/barlow-condensed": "^5.0.0",
+    "@fontsource/jetbrains-mono": "^5.0.0",
+    "@fontsource/zilla-slab": "^5.0.0",
+    "@mdi/js": "^7.4.47",
+    "@mdi/svg": "^7.4.47",
+    "esbuild": "^0.25.0",
+    "qrcode-generator": "^2.0.4"
+  }
+}

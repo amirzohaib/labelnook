@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LabelNook: label designer for the Fichero D11s</title>
+<!-- Based on fichero-printer by 0xMH (MIT): https://github.com/0xMH/fichero-printer. Bundles Barlow, JetBrains Mono, Zilla Slab (OFL), Material Design Icons (Apache 2.0), qrcode-generator (MIT). Full license texts: see the "licenses" block at the end of this file. -->
+<style>/*FONTS*/
+/*CSS*/</style>
+</head>
+<body>
+<header>
+  <h1>LabelNook</h1><span class="for">for the Fichero D11s</span>
+  <div class="grow"></div>
+  <button id="undo" class="icon" aria-label="Undo" title="Undo (Ctrl+Z)"></button>
+  <button id="redo" class="icon" aria-label="Redo" title="Redo (Ctrl+Y)"></button>
+  <button id="new" class="quiet">New</button>
+  <button id="save" class="quiet">Save</button>
+  <button id="open" class="quiet">My labels</button>
+  <button id="connect" class="pill"></button>
+</header>
+<div id="top">
+<div id="stage">
+  <svg id="rulers" aria-hidden="true"></svg>
+  <div id="sticker"><canvas id="preview" role="img" aria-label="Label preview"></canvas></div>
+  <div id="dims"></div>
+  <div id="pager" hidden><button id="prev" class="icon" aria-label="Previous label"></button><span id="page"></span><button id="next" class="icon" aria-label="Next label"></button></div>
+</div>
+<div id="bar">
+  <div id="msg" role="status"></div>
+  <label class="copies">Copies <span class="stepper"><button id="less" aria-label="Fewer copies"></button><input id="copies" type="number" min="1" max="99" aria-label="Copies"><button id="more" aria-label="More copies"></button></span></label>
+  <button id="stop" class="quiet" hidden>Stop</button>
+  <button id="one" class="quiet" hidden>Print this one</button>
+  <button id="print" class="main"></button>
+</div>
+</div>
+<main>
+  <section id="content">
+    <h2>Lines</h2>
+    <div id="lines"></div>
+    <div class="row" id="adders"></div>
+    <p class="hint">Enter adds a line. Type <code>||</code> to push the rest to the right edge, or end with <code>__</code> for a line to write on.</p>
+    <h2>Beside the text</h2>
+    <div id="side"></div>
+    <h2>Print a series</h2>
+    <div id="series"></div>
+  </section>
+  <section id="style"></section>
+</main>
+<dialog id="lib"></dialog>
+<script type="text/plain" id="licenses">/*LICENSES*/</script>
+<script>/*JS*/</script>
+</body>
+</html>

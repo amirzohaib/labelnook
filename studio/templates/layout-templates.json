@@ -1,0 +1,1707 @@
+{
+ "set": "Layouts",
+ "labels": [
+  {
+   "set": "Lines",
+   "lines": [
+    {
+     "type": "text",
+     "text": "One line",
+     "size": 3
+    }
+   ]
+  },
+  {
+   "set": "Lines",
+   "lines": [
+    {
+     "type": "text",
+     "text": "First line",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Second line",
+     "size": 3
+    }
+   ]
+  },
+  {
+   "set": "Lines",
+   "lines": [
+    {
+     "type": "text",
+     "text": "First line",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Second line",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Third line",
+     "size": 3
+    }
+   ],
+   "fit": "same"
+  },
+  {
+   "set": "Lines",
+   "lines": [
+    {
+     "type": "text",
+     "text": "Line one",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Line two",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Line three",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Line four",
+     "size": 3
+    }
+   ],
+   "fit": "same",
+   "gap": 5
+  },
+  {
+   "set": "Lines",
+   "lines": [
+    {
+     "type": "text",
+     "text": "LEFT",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "ALIGNED",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "TEXT",
+     "size": 3
+    }
+   ],
+   "fit": "same",
+   "align": "left"
+  },
+  {
+   "set": "Lines",
+   "lines": [
+    {
+     "type": "text",
+     "text": "RIGHT",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "ALIGNED",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "TEXT",
+     "size": 3
+    }
+   ],
+   "fit": "same",
+   "align": "right"
+  },
+  {
+   "set": "Lines",
+   "lines": [
+    {
+     "type": "text",
+     "text": "EDGE",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "TO EDGE",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "TEXT",
+     "size": 3
+    }
+   ],
+   "fit": "same",
+   "align": "justify"
+  },
+  {
+   "set": "Lines",
+   "lines": [
+    {
+     "type": "text",
+     "text": "Big title",
+     "size": 4
+    },
+    {
+     "type": "text",
+     "text": "Smaller second line",
+     "size": 2
+    }
+   ]
+  },
+  {
+   "set": "Lines",
+   "lines": [
+    {
+     "type": "text",
+     "text": "Small line above",
+     "size": 2
+    },
+    {
+     "type": "text",
+     "text": "Big title",
+     "size": 4
+    }
+   ]
+  },
+  {
+   "set": "Lines",
+   "lines": [
+    {
+     "type": "text",
+     "text": "Title",
+     "size": 4
+    },
+    {
+     "type": "text",
+     "text": "Second line",
+     "size": 2
+    },
+    {
+     "type": "text",
+     "text": "Third line",
+     "size": 2
+    }
+   ]
+  },
+  {
+   "set": "Lines",
+   "lines": [
+    {
+     "type": "text",
+     "text": "Small top",
+     "size": 2
+    },
+    {
+     "type": "text",
+     "text": "MIDDLE",
+     "size": 4
+    },
+    {
+     "type": "text",
+     "text": "Small bottom",
+     "size": 2
+    }
+   ]
+  },
+  {
+   "set": "Lines",
+   "lines": [
+    {
+     "type": "text",
+     "text": "Top left",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "two lines",
+     "size": 3
+    }
+   ],
+   "align": "left",
+   "valign": "top",
+   "fit": "fixed",
+   "fixed": 30
+  },
+  {
+   "set": "Lines",
+   "lines": [
+    {
+     "type": "text",
+     "text": "Bottom right",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "two lines",
+     "size": 3
+    }
+   ],
+   "align": "right",
+   "valign": "bottom",
+   "fit": "fixed",
+   "fixed": 30
+  },
+  {
+   "set": "Lists",
+   "lines": [
+    {
+     "type": "text",
+     "text": "First item",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Second item",
+     "size": 3
+    }
+   ],
+   "list": "dot",
+   "fit": "same"
+  },
+  {
+   "set": "Lists",
+   "lines": [
+    {
+     "type": "text",
+     "text": "First item",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Second item",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Third item",
+     "size": 3
+    }
+   ],
+   "list": "dot",
+   "fit": "same"
+  },
+  {
+   "set": "Lists",
+   "lines": [
+    {
+     "type": "text",
+     "text": "Item one",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Item two",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Item three",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Item four",
+     "size": 3
+    }
+   ],
+   "list": "dot",
+   "fit": "same",
+   "gap": 5
+  },
+  {
+   "set": "Lists",
+   "lines": [
+    {
+     "type": "text",
+     "text": "Heading",
+     "size": 4
+    },
+    {
+     "type": "text",
+     "text": "First item",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Second item",
+     "size": 3
+    }
+   ],
+   "list": "dot",
+   "heading": true,
+   "fit": "same"
+  },
+  {
+   "set": "Lists",
+   "lines": [
+    {
+     "type": "text",
+     "text": "Heading",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Item one",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Item two",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Item three",
+     "size": 3
+    }
+   ],
+   "list": "dot",
+   "heading": true,
+   "fit": "same",
+   "gap": 5
+  },
+  {
+   "set": "Lists",
+   "lines": [
+    {
+     "type": "text",
+     "text": "First item",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Second item",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Third item",
+     "size": 3
+    }
+   ],
+   "list": "dash",
+   "fit": "same"
+  },
+  {
+   "set": "Lists",
+   "lines": [
+    {
+     "type": "text",
+     "text": "Heading",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "First item",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Second item",
+     "size": 3
+    }
+   ],
+   "list": "dash",
+   "heading": true,
+   "fit": "same"
+  },
+  {
+   "set": "Lists",
+   "lines": [
+    {
+     "type": "text",
+     "text": "First step",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Second step",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Third step",
+     "size": 3
+    }
+   ],
+   "list": "number",
+   "fit": "same"
+  },
+  {
+   "set": "Lists",
+   "lines": [
+    {
+     "type": "text",
+     "text": "Step one",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Step two",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Step three",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Step four",
+     "size": 3
+    }
+   ],
+   "list": "number",
+   "fit": "same",
+   "gap": 5
+  },
+  {
+   "set": "Lists",
+   "lines": [
+    {
+     "type": "text",
+     "text": "How to",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "First step",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Second step",
+     "size": 3
+    }
+   ],
+   "list": "number",
+   "heading": true,
+   "fit": "same"
+  },
+  {
+   "set": "Lists",
+   "lines": [
+    {
+     "type": "text",
+     "text": "To do",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "To do",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "To do",
+     "size": 3
+    }
+   ],
+   "list": "check",
+   "fit": "same"
+  },
+  {
+   "set": "Lists",
+   "lines": [
+    {
+     "type": "text",
+     "text": "Checked",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Tested",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Packed",
+     "size": 3
+    }
+   ],
+   "list": "check",
+   "fit": "same"
+  },
+  {
+   "set": "Lists",
+   "lines": [
+    {
+     "type": "text",
+     "text": "Checklist",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "First task",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Second task",
+     "size": 3
+    }
+   ],
+   "list": "check",
+   "heading": true,
+   "fit": "same"
+  },
+  {
+   "set": "Lists",
+   "lines": [
+    {
+     "type": "text",
+     "text": "Yes",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "No",
+     "size": 3
+    }
+   ],
+   "list": "check",
+   "fit": "same"
+  },
+  {
+   "set": "Turned text",
+   "lines": [
+    {
+     "type": "text",
+     "text": "TURNED",
+     "size": 3
+    }
+   ],
+   "turn": 90
+  },
+  {
+   "set": "Turned text",
+   "lines": [
+    {
+     "type": "text",
+     "text": "Turned",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "right",
+     "size": 3
+    }
+   ],
+   "turn": 90
+  },
+  {
+   "set": "Turned text",
+   "lines": [
+    {
+     "type": "text",
+     "text": "Line 1",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Line 2",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Line 3",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Line 4",
+     "size": 3
+    }
+   ],
+   "turn": 90,
+   "fit": "same"
+  },
+  {
+   "set": "Turned text",
+   "lines": [
+    {
+     "type": "text",
+     "text": "TURNED",
+     "size": 3
+    }
+   ],
+   "turn": 270
+  },
+  {
+   "set": "Turned text",
+   "lines": [
+    {
+     "type": "text",
+     "text": "Turned",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "left",
+     "size": 3
+    }
+   ],
+   "turn": 270
+  },
+  {
+   "set": "Turned text",
+   "lines": [
+    {
+     "type": "text",
+     "text": "Line 1",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Line 2",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Line 3",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Line 4",
+     "size": 3
+    }
+   ],
+   "turn": 270,
+   "fit": "same"
+  },
+  {
+   "set": "Turned text",
+   "lines": [
+    {
+     "type": "text",
+     "text": "Line 1",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Line 2",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Line 3",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Line 4",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Line 5",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Line 6",
+     "size": 3
+    }
+   ],
+   "turn": 90,
+   "fit": "same",
+   "gap": 8
+  },
+  {
+   "set": "Turned text",
+   "lines": [
+    {
+     "type": "text",
+     "text": "Title",
+     "size": 4
+    },
+    {
+     "type": "rule",
+     "text": "",
+     "size": 1
+    },
+    {
+     "type": "text",
+     "text": "Line 1",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Line 2",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Line 3",
+     "size": 3
+    }
+   ],
+   "turn": 90,
+   "fit": "same"
+  },
+  {
+   "set": "Turned text",
+   "lines": [
+    {
+     "type": "text",
+     "text": "Item 1",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Item 2",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Item 3",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Item 4",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Item 5",
+     "size": 3
+    }
+   ],
+   "turn": 90,
+   "fit": "same",
+   "list": "dot"
+  },
+  {
+   "set": "Turned text",
+   "lines": [
+    {
+     "type": "text",
+     "text": "List",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Item 1",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Item 2",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Item 3",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Item 4",
+     "size": 3
+    }
+   ],
+   "turn": 90,
+   "fit": "same",
+   "list": "dot",
+   "heading": true
+  },
+  {
+   "set": "Turned text",
+   "lines": [
+    {
+     "type": "text",
+     "text": "Step 1",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Step 2",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Step 3",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Step 4",
+     "size": 3
+    }
+   ],
+   "turn": 90,
+   "fit": "same",
+   "list": "number"
+  },
+  {
+   "set": "Turned text",
+   "lines": [
+    {
+     "type": "text",
+     "text": "To do",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Task 1",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Task 2",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Task 3",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Task 4",
+     "size": 3
+    }
+   ],
+   "turn": 90,
+   "fit": "same",
+   "list": "check",
+   "heading": true
+  },
+  {
+   "set": "Turned text",
+   "lines": [
+    {
+     "type": "text",
+     "text": "Tools",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Box 1",
+     "size": 3
+    }
+   ],
+   "turn": 90,
+   "side": {
+    "type": "icon",
+    "icon": "tools",
+    "pos": "left",
+    "scale": 0.9
+   }
+  },
+  {
+   "set": "Turned text",
+   "lines": [
+    {
+     "type": "text",
+     "text": "Cables",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Box 2",
+     "size": 3
+    }
+   ],
+   "turn": 90,
+   "side": {
+    "type": "icon",
+    "icon": "usb c",
+    "pos": "left",
+    "scale": 0.9
+   }
+  },
+  {
+   "set": "Turned text",
+   "lines": [
+    {
+     "type": "text",
+     "text": "UP",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "THIS WAY",
+     "size": 3
+    }
+   ],
+   "turn": 90,
+   "side": {
+    "type": "icon",
+    "icon": "this side up arrow",
+    "pos": "left",
+    "scale": 1
+   },
+   "frame": "thick"
+  },
+  {
+   "set": "Turned text",
+   "lines": [
+    {
+     "type": "text",
+     "text": "FRAMED",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "LABEL",
+     "size": 3
+    }
+   ],
+   "turn": 90,
+   "frame": "round"
+  },
+  {
+   "set": "Turned text",
+   "lines": [
+    {
+     "type": "text",
+     "text": "WHITE",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "ON",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "BLACK",
+     "size": 3
+    }
+   ],
+   "turn": 90,
+   "invert": true,
+   "fit": "same"
+  },
+  {
+   "set": "Turned text",
+   "lines": [
+    {
+     "type": "text",
+     "text": "2026",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Folder",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Name",
+     "size": 3
+    }
+   ],
+   "turn": 270,
+   "frame": "thin"
+  },
+  {
+   "set": "Turned text",
+   "lines": [
+    {
+     "type": "text",
+     "text": "A",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "B",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "C",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "D",
+     "size": 3
+    }
+   ],
+   "turn": 90,
+   "fit": "same",
+   "align": "center",
+   "gap": 16
+  },
+  {
+   "set": "Columns",
+   "lines": [
+    {
+     "type": "text",
+     "text": "Left||Right",
+     "size": 3
+    }
+   ]
+  },
+  {
+   "set": "Columns",
+   "lines": [
+    {
+     "type": "text",
+     "text": "Name||Value",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Name||Value",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Name||Value",
+     "size": 3
+    }
+   ],
+   "fit": "same"
+  },
+  {
+   "set": "Columns",
+   "lines": [
+    {
+     "type": "text",
+     "text": "Input||5 V",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Output||12 V",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Current||2 A",
+     "size": 3
+    }
+   ],
+   "fit": "same"
+  },
+  {
+   "set": "Columns",
+   "lines": [
+    {
+     "type": "text",
+     "text": "Title",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Left||Right",
+     "size": 3
+    }
+   ],
+   "align": "left"
+  },
+  {
+   "set": "Columns",
+   "lines": [
+    {
+     "type": "text",
+     "text": "Size||M3",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Length||20 mm",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Head||Hex",
+     "size": 3
+    }
+   ],
+   "fit": "same",
+   "frame": "thin"
+  },
+  {
+   "set": "Columns",
+   "lines": [
+    {
+     "type": "text",
+     "text": "Shelf||A",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Box||12",
+     "size": 3
+    }
+   ],
+   "fit": "same"
+  },
+  {
+   "set": "Columns",
+   "lines": [
+    {
+     "type": "text",
+     "text": "Heading",
+     "size": 3
+    },
+    {
+     "type": "rule",
+     "text": "",
+     "size": 1
+    },
+    {
+     "type": "text",
+     "text": "Left||Right",
+     "size": 3
+    }
+   ]
+  },
+  {
+   "set": "Columns",
+   "lines": [
+    {
+     "type": "text",
+     "text": "A||1",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "B||2",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "C||3",
+     "size": 3
+    }
+   ],
+   "fit": "same",
+   "turn": 90
+  },
+  {
+   "set": "To write on",
+   "lines": [
+    {
+     "type": "text",
+     "text": "Name: __",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Date: __",
+     "size": 3
+    }
+   ],
+   "fit": "same",
+   "align": "left"
+  },
+  {
+   "set": "To write on",
+   "lines": [
+    {
+     "type": "text",
+     "text": "__",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "__",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "__",
+     "size": 3
+    }
+   ],
+   "fit": "same"
+  },
+  {
+   "set": "To write on",
+   "lines": [
+    {
+     "type": "text",
+     "text": "Contents:",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "__",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "__",
+     "size": 3
+    }
+   ],
+   "fit": "same",
+   "align": "left"
+  },
+  {
+   "set": "To write on",
+   "lines": [
+    {
+     "type": "text",
+     "text": "Opened: __",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Use by: __",
+     "size": 3
+    }
+   ],
+   "fit": "same",
+   "align": "left"
+  },
+  {
+   "set": "To write on",
+   "lines": [
+    {
+     "type": "text",
+     "text": "Tested: __",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "By: __",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "OK: __",
+     "size": 3
+    }
+   ],
+   "fit": "same",
+   "align": "left"
+  },
+  {
+   "set": "To write on",
+   "lines": [
+    {
+     "type": "text",
+     "text": "Project: __",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Date: __",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Version: __",
+     "size": 3
+    }
+   ],
+   "fit": "same",
+   "align": "left"
+  },
+  {
+   "set": "To write on",
+   "lines": [
+    {
+     "type": "text",
+     "text": "Qty: __",
+     "size": 3
+    }
+   ],
+   "align": "left"
+  },
+  {
+   "set": "To write on",
+   "lines": [
+    {
+     "type": "text",
+     "text": "Belongs to:",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "__",
+     "size": 3
+    }
+   ],
+   "fit": "same",
+   "align": "left"
+  },
+  {
+   "set": "To write on",
+   "lines": [
+    {
+     "type": "text",
+     "text": "__",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "__",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "__",
+     "size": 3
+    }
+   ],
+   "fit": "same",
+   "list": "check"
+  },
+  {
+   "set": "To write on",
+   "lines": [
+    {
+     "type": "text",
+     "text": "__",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "__",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "__",
+     "size": 3
+    }
+   ],
+   "fit": "same",
+   "list": "number"
+  },
+  {
+   "set": "To write on",
+   "lines": [
+    {
+     "type": "text",
+     "text": "Name",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "__",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Date",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "__",
+     "size": 3
+    }
+   ],
+   "turn": 90,
+   "fit": "same",
+   "align": "left",
+   "gap": 12
+  },
+  {
+   "set": "Frames and styles",
+   "lines": [
+    {
+     "type": "text",
+     "text": "Thin frame",
+     "size": 3
+    }
+   ],
+   "frame": "thin"
+  },
+  {
+   "set": "Frames and styles",
+   "lines": [
+    {
+     "type": "text",
+     "text": "Thick frame",
+     "size": 3
+    }
+   ],
+   "frame": "thick"
+  },
+  {
+   "set": "Frames and styles",
+   "lines": [
+    {
+     "type": "text",
+     "text": "Round frame",
+     "size": 3
+    }
+   ],
+   "frame": "round"
+  },
+  {
+   "set": "Frames and styles",
+   "lines": [
+    {
+     "type": "text",
+     "text": "White on black",
+     "size": 3
+    }
+   ],
+   "invert": true,
+   "margin": 2.5
+  },
+  {
+   "set": "Frames and styles",
+   "lines": [
+    {
+     "type": "text",
+     "text": "WHITE",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "ON BLACK",
+     "size": 3
+    }
+   ],
+   "invert": true,
+   "margin": 2.5
+  },
+  {
+   "set": "Frames and styles",
+   "lines": [
+    {
+     "type": "text",
+     "text": "Title",
+     "size": 3
+    },
+    {
+     "type": "rule",
+     "text": "",
+     "size": 1
+    },
+    {
+     "type": "text",
+     "text": "Second line",
+     "size": 3
+    }
+   ]
+  },
+  {
+   "set": "Frames and styles",
+   "lines": [
+    {
+     "type": "text",
+     "text": "Above",
+     "size": 3
+    },
+    {
+     "type": "rule",
+     "text": "",
+     "size": 1
+    },
+    {
+     "type": "text",
+     "text": "Between",
+     "size": 3
+    },
+    {
+     "type": "rule",
+     "text": "",
+     "size": 1
+    },
+    {
+     "type": "text",
+     "text": "Below",
+     "size": 3
+    }
+   ],
+   "fit": "same",
+   "gap": 5
+  },
+  {
+   "set": "Frames and styles",
+   "lines": [
+    {
+     "type": "text",
+     "text": "Heading",
+     "size": 3
+    },
+    {
+     "type": "rule",
+     "text": "",
+     "size": 1
+    },
+    {
+     "type": "text",
+     "text": "First line",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Second line",
+     "size": 3
+    }
+   ],
+   "frame": "round",
+   "fit": "same",
+   "gap": 5
+  },
+  {
+   "set": "Frames and styles",
+   "lines": [
+    {
+     "type": "text",
+     "text": "Serif title",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "with subtitle",
+     "size": 3
+    }
+   ],
+   "font": "Zilla Slab"
+  },
+  {
+   "set": "Frames and styles",
+   "lines": [
+    {
+     "type": "text",
+     "text": "MONO 0123",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "CODE 4567",
+     "size": 3
+    }
+   ],
+   "font": "JetBrains Mono",
+   "fit": "same"
+  },
+  {
+   "set": "Frames and styles",
+   "lines": [
+    {
+     "type": "text",
+     "text": "Wide letters",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Barlow",
+     "size": 3
+    }
+   ],
+   "font": "Barlow"
+  },
+  {
+   "set": "Frames and styles",
+   "lines": [
+    {
+     "type": "text",
+     "text": "Italic text",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "for notes",
+     "size": 3
+    }
+   ],
+   "italic": true
+  },
+  {
+   "set": "Frames and styles",
+   "lines": [
+    {
+     "type": "text",
+     "text": "Bold line",
+     "size": 3,
+     "bold": true
+    },
+    {
+     "type": "text",
+     "text": "Regular line",
+     "size": 3,
+     "bold": false
+    }
+   ],
+   "fit": "same"
+  },
+  {
+   "set": "Frames and styles",
+   "lines": [
+    {
+     "type": "text",
+     "text": "Icon left",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "with text",
+     "size": 3
+    }
+   ],
+   "side": {
+    "type": "icon",
+    "icon": "star",
+    "pos": "left",
+    "scale": 0.7
+   }
+  },
+  {
+   "set": "Frames and styles",
+   "lines": [
+    {
+     "type": "text",
+     "text": "Icon right",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "with text",
+     "size": 3
+    }
+   ],
+   "side": {
+    "type": "icon",
+    "icon": "star",
+    "pos": "right",
+    "scale": 0.7
+   }
+  },
+  {
+   "set": "Frames and styles",
+   "lines": [
+    {
+     "type": "text",
+     "text": "Cable",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "flag",
+     "size": 3
+    }
+   ],
+   "flag": true
+  },
+  {
+   "set": "Frames and styles",
+   "lines": [
+    {
+     "type": "text",
+     "text": "A1",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Shelf",
+     "size": 2
+    }
+   ],
+   "frame": "thick"
+  }
+ ]
+}

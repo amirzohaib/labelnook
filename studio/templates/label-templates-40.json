@@ -1,0 +1,812 @@
+{
+ "labels": [
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "M3 × 20",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Countersunk",
+     "size": 2
+    }
+   ],
+   "side": {
+    "type": "icon",
+    "icon": "screw countersunk",
+    "pos": "left",
+    "scale": 1
+   }
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "M4 × 16",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Hex socket",
+     "size": 2
+    }
+   ],
+   "side": {
+    "type": "icon",
+    "icon": "screw machine round",
+    "pos": "left",
+    "scale": 1
+   }
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "4 × 40",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Wood screws",
+     "size": 2
+    }
+   ],
+   "side": {
+    "type": "icon",
+    "icon": "screw lag wood",
+    "pos": "left",
+    "scale": 1
+   }
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "M5",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Nuts, DIN 934",
+     "size": 2
+    }
+   ],
+   "side": {
+    "type": "icon",
+    "icon": "nut",
+    "pos": "left",
+    "scale": 1
+   }
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "Drill bits",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "HSS||1–10 mm",
+     "size": 2
+    }
+   ],
+   "align": "left",
+   "side": {
+    "type": "icon",
+    "icon": "screwdriver",
+    "pos": "right",
+    "scale": 0.8
+   }
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "Hand tools",
+     "size": 3
+    },
+    {
+     "type": "rule",
+     "text": "",
+     "size": 2
+    },
+    {
+     "type": "text",
+     "text": "Pliers, spanners",
+     "size": 2
+    }
+   ],
+   "upper": true,
+   "frame": "round"
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "Glue",
+     "size": 2
+    },
+    {
+     "type": "text",
+     "text": "Opened",
+     "size": 1
+    },
+    {
+     "type": "text",
+     "text": "{date}",
+     "size": 2
+    }
+   ],
+   "side": {
+    "type": "icon",
+    "icon": "glue bottle",
+    "pos": "left",
+    "scale": 1
+   }
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "Sandpaper",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Grit||120",
+     "size": 3
+    }
+   ],
+   "align": "left"
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "Resistors",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "10 kΩ||1 %",
+     "size": 2
+    }
+   ],
+   "align": "left",
+   "side": {
+    "type": "icon",
+    "icon": "resistor",
+    "pos": "right",
+    "scale": 0.7
+   }
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "Capacitors",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "100 nF||50 V",
+     "size": 2
+    }
+   ],
+   "align": "left"
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "LEDs",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "5 mm, red",
+     "size": 2
+    }
+   ],
+   "side": {
+    "type": "icon",
+    "icon": "led",
+    "pos": "left",
+    "scale": 1
+   }
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "ESP32",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Dev boards",
+     "size": 2
+    }
+   ],
+   "side": {
+    "type": "icon",
+    "icon": "chip ic",
+    "pos": "left",
+    "scale": 1
+   }
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "Sensors",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Temp, humidity",
+     "size": 2
+    }
+   ],
+   "side": {
+    "type": "icon",
+    "icon": "sensor thermometer",
+    "pos": "left",
+    "scale": 1
+   }
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "Fuses",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "5 A||250 V",
+     "size": 2
+    }
+   ],
+   "align": "left",
+   "side": {
+    "type": "icon",
+    "icon": "fuse",
+    "pos": "right",
+    "scale": 0.9
+   }
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "Batteries",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "AA, charged",
+     "size": 2
+    }
+   ],
+   "side": {
+    "type": "icon",
+    "icon": "battery",
+    "pos": "left",
+    "scale": 1
+   }
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "12 V DC",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "2 A, centre +",
+     "size": 2
+    }
+   ],
+   "frame": "thick",
+   "side": {
+    "type": "icon",
+    "icon": "power plug",
+    "pos": "left",
+    "scale": 1
+   }
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "USB-C",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "100 W",
+     "size": 2
+    }
+   ],
+   "len": 40,
+   "flag": true
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "HDMI",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "TV",
+     "size": 2
+    }
+   ],
+   "len": 40,
+   "flag": true
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "LAN 01",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Switch, port 1",
+     "size": 3
+    }
+   ],
+   "len": 50,
+   "flag": true
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "Router",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Do not unplug",
+     "size": 3
+    }
+   ],
+   "len": 50,
+   "flag": true
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "Server",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "192.168.1.10",
+     "size": 2
+    }
+   ],
+   "side": {
+    "type": "icon",
+    "icon": "server",
+    "pos": "left",
+    "scale": 1
+   }
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "Backup disk",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "4 TB",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "{date}",
+     "size": 3
+    }
+   ],
+   "align": "left",
+   "side": {
+    "type": "icon",
+    "icon": "hard disk",
+    "pos": "left",
+    "scale": 0.8
+   }
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "Guest WiFi",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Scan to join",
+     "size": 2
+    }
+   ],
+   "len": 40,
+   "align": "left",
+   "side": {
+    "type": "qr",
+    "qr": "WIFI:T:WPA;S:MyWiFi;P:MyPassword;;",
+    "pos": "left",
+    "scale": 1
+   }
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "Oil change",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "{date}",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Next 000000 km",
+     "size": 3
+    }
+   ],
+   "side": {
+    "type": "icon",
+    "icon": "oil",
+    "pos": "left",
+    "scale": 0.55
+   }
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "Winter tyres",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Front left",
+     "size": 2
+    }
+   ],
+   "side": {
+    "type": "icon",
+    "icon": "tyre tire",
+    "pos": "left",
+    "scale": 1
+   }
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "5W-30",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Engine oil",
+     "size": 3
+    }
+   ],
+   "side": {
+    "type": "icon",
+    "icon": "engine",
+    "pos": "left",
+    "scale": 0.7
+   }
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "Bolognese",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Frozen",
+     "size": 2
+    },
+    {
+     "type": "text",
+     "text": "{date}",
+     "size": 2
+    }
+   ],
+   "side": {
+    "type": "icon",
+    "icon": "freezer snow",
+    "pos": "left",
+    "scale": 0.8
+   }
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "Opened",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "{date}",
+     "size": 2
+    }
+   ],
+   "side": {
+    "type": "icon",
+    "icon": "fridge",
+    "pos": "left",
+    "scale": 1
+   }
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "Best before",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "{date+90}",
+     "size": 3
+    }
+   ],
+   "frame": "thin"
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "Flour",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Type 405",
+     "size": 2
+    }
+   ],
+   "font": "Zilla Slab",
+   "frame": "round"
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "Coffee",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Roasted",
+     "size": 2
+    },
+    {
+     "type": "text",
+     "text": "{date}",
+     "size": 3
+    }
+   ],
+   "font": "Zilla Slab",
+   "side": {
+    "type": "icon",
+    "icon": "coffee",
+    "pos": "left",
+    "scale": 0.7
+   }
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "Basil",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Sown",
+     "size": 2
+    },
+    {
+     "type": "text",
+     "text": "{date}",
+     "size": 3
+    }
+   ],
+   "font": "Zilla Slab",
+   "side": {
+    "type": "icon",
+    "icon": "leaf plant",
+    "pos": "left",
+    "scale": 0.7
+   }
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "Christmas",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Decorations",
+     "size": 3
+    }
+   ],
+   "side": {
+    "type": "icon",
+    "icon": "christmas tree",
+    "pos": "left",
+    "scale": 0.8
+   }
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "Spare keys",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Garage",
+     "size": 3
+    }
+   ],
+   "side": {
+    "type": "icon",
+    "icon": "key",
+    "pos": "left",
+    "scale": 0.7
+   }
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "BOX 001",
+     "size": 3
+    },
+    {
+     "type": "code",
+     "text": "BOX001",
+     "size": 3
+    }
+   ],
+   "len": 40
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "Invoices",
+     "size": 3
+    },
+    {
+     "type": "rule",
+     "text": "",
+     "size": 2
+    },
+    {
+     "type": "text",
+     "text": "2026",
+     "size": 3
+    }
+   ],
+   "upper": true,
+   "frame": "thin"
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "If found, call",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "0000 000000",
+     "size": 3
+    }
+   ],
+   "side": {
+    "type": "icon",
+    "icon": "phone",
+    "pos": "left",
+    "scale": 1
+   }
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "Fragile",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "This side up",
+     "size": 2
+    }
+   ],
+   "upper": true,
+   "side": {
+    "type": "icon",
+    "icon": "fragile glass",
+    "pos": "left",
+    "scale": 1
+   }
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "High",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "voltage",
+     "size": 3
+    }
+   ],
+   "upper": true,
+   "invert": true,
+   "margin": 2.5,
+   "side": {
+    "type": "icon",
+    "icon": "flash electric",
+    "pos": "left",
+    "scale": 1
+   }
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "Defective",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Do not use",
+     "size": 3
+    }
+   ],
+   "upper": true,
+   "invert": true,
+   "margin": 2.5,
+   "side": {
+    "type": "icon",
+    "icon": "warning",
+    "pos": "left",
+    "scale": 0.8
+   }
+  }
+ ]
+}

@@ -1,0 +1,804 @@
+{
+ "labels": [
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "PLA",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "210 °C||60 °C",
+     "size": 2
+    }
+   ],
+   "align": "center",
+   "side": {
+    "type": "icon",
+    "icon": "3d printer",
+    "pos": "left",
+    "scale": 1
+   }
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "PETG",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "240 °C||80 °C",
+     "size": 2
+    }
+   ],
+   "side": {
+    "type": "icon",
+    "icon": "3d printer",
+    "pos": "left",
+    "scale": 1
+   }
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "ASA",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "250 °C||100 °C",
+     "size": 2
+    }
+   ],
+   "side": {
+    "type": "icon",
+    "icon": "3d printer",
+    "pos": "left",
+    "scale": 1
+   }
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "TPU 95A",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "230 °C||50 °C",
+     "size": 2
+    }
+   ],
+   "side": {
+    "type": "icon",
+    "icon": "3d printer",
+    "pos": "left",
+    "scale": 0.8
+   }
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "PLA black",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Opened",
+     "size": 2
+    },
+    {
+     "type": "text",
+     "text": "{date}",
+     "size": 2
+    }
+   ],
+   "frame": "round"
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "Dried",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "{date}",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "6 h at 65 °C",
+     "size": 2
+    }
+   ],
+   "side": {
+    "type": "icon",
+    "icon": "sensor thermometer",
+    "pos": "left",
+    "scale": 1
+   }
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "Spool weight",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Empty||000 g",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Full||0000 g",
+     "size": 3
+    }
+   ],
+   "align": "left",
+   "frame": "thin"
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "Nozzles",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Brass||0.4 mm",
+     "size": 2
+    }
+   ],
+   "align": "left",
+   "side": {
+    "type": "icon",
+    "icon": "3d printer",
+    "pos": "right",
+    "scale": 0.8
+   }
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "Nozzles",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Hardened||0.6",
+     "size": 2
+    }
+   ],
+   "align": "left",
+   "side": {
+    "type": "icon",
+    "icon": "3d printer",
+    "pos": "right",
+    "scale": 0.8
+   }
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "Heat inserts",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "M3 × 5.7",
+     "size": 3
+    }
+   ],
+   "side": {
+    "type": "icon",
+    "icon": "soldering iron",
+    "pos": "left",
+    "scale": 0.7
+   }
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "Magnets",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "6 × 2 mm",
+     "size": 3
+    }
+   ],
+   "side": {
+    "type": "icon",
+    "icon": "magnet",
+    "pos": "left",
+    "scale": 1
+   }
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "Bearings",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "608ZZ",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "8 × 22 × 7",
+     "size": 3
+    }
+   ],
+   "side": {
+    "type": "icon",
+    "icon": "cog gear",
+    "pos": "left",
+    "scale": 0.8
+   }
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "Belts",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "GT2||6 mm",
+     "size": 3
+    }
+   ],
+   "align": "left",
+   "side": {
+    "type": "icon",
+    "icon": "cog gear",
+    "pos": "right",
+    "scale": 0.8
+   }
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "Spare parts",
+     "size": 3
+    },
+    {
+     "type": "rule",
+     "text": "",
+     "size": 2
+    },
+    {
+     "type": "text",
+     "text": "3D printer",
+     "size": 2
+    }
+   ],
+   "upper": true,
+   "frame": "round"
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "Test print",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "V1||{date}",
+     "size": 2
+    }
+   ],
+   "align": "left",
+   "frame": "thin"
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "Failed prints",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Recycle PLA",
+     "size": 3
+    }
+   ],
+   "side": {
+    "type": "icon",
+    "icon": "recycle",
+    "pos": "left",
+    "scale": 0.8
+   }
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "Arduino",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Nano, 5 V",
+     "size": 2
+    }
+   ],
+   "side": {
+    "type": "icon",
+    "icon": "chip ic",
+    "pos": "left",
+    "scale": 1
+   }
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "ESP8266",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "D1 mini, 3.3 V",
+     "size": 3
+    }
+   ],
+   "side": {
+    "type": "icon",
+    "icon": "antenna wifi",
+    "pos": "left",
+    "scale": 0.7
+   }
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "Raspberry Pi",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Pi 4, 4 GB",
+     "size": 3
+    }
+   ],
+   "side": {
+    "type": "icon",
+    "icon": "raspberry pi",
+    "pos": "left",
+    "scale": 0.7
+   }
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "CAN bus",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "MCP2515",
+     "size": 3
+    }
+   ],
+   "side": {
+    "type": "icon",
+    "icon": "integrated circuit",
+    "pos": "left",
+    "scale": 0.8
+   }
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "Relays",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "5 V, 10 A",
+     "size": 2
+    }
+   ],
+   "side": {
+    "type": "icon",
+    "icon": "switch",
+    "pos": "left",
+    "scale": 1
+   }
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "Displays",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "OLED, I²C",
+     "size": 2
+    }
+   ],
+   "side": {
+    "type": "icon",
+    "icon": "memory",
+    "pos": "left",
+    "scale": 0.8
+   }
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "Buck conv.",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "LM2596",
+     "size": 2
+    }
+   ],
+   "side": {
+    "type": "icon",
+    "icon": "flash electric",
+    "pos": "left",
+    "scale": 1
+   }
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "Steppers",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "NEMA 17",
+     "size": 2
+    }
+   ],
+   "side": {
+    "type": "icon",
+    "icon": "cog gear",
+    "pos": "left",
+    "scale": 1
+   }
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "Servos",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "SG90, 5 V",
+     "size": 2
+    }
+   ],
+   "side": {
+    "type": "icon",
+    "icon": "cog gear",
+    "pos": "left",
+    "scale": 1
+   }
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "Fans",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "40 mm, 24 V",
+     "size": 3
+    }
+   ],
+   "side": {
+    "type": "icon",
+    "icon": "fan",
+    "pos": "left",
+    "scale": 1
+   }
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "SD cards",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "32 GB, tested",
+     "size": 3
+    }
+   ],
+   "side": {
+    "type": "icon",
+    "icon": "sd card",
+    "pos": "left",
+    "scale": 0.8
+   }
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "MOSFETs",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "IRLZ44N||N-ch",
+     "size": 2
+    }
+   ],
+   "align": "left",
+   "frame": "thin"
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "Diodes",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "1N4007||1 A",
+     "size": 2
+    }
+   ],
+   "align": "left",
+   "frame": "thin"
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "Transistors",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "BC547||NPN",
+     "size": 2
+    }
+   ],
+   "align": "left",
+   "frame": "thin"
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "Heat shrink",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "3:1||6 mm",
+     "size": 3
+    }
+   ],
+   "align": "left"
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "Dupont",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Jumper wires",
+     "size": 3
+    }
+   ],
+   "side": {
+    "type": "icon",
+    "icon": "cable",
+    "pos": "left",
+    "scale": 0.7
+   }
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "JST-XH",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "2.54 mm, 4-pin",
+     "size": 3
+    }
+   ],
+   "side": {
+    "type": "icon",
+    "icon": "cable",
+    "pos": "left",
+    "scale": 0.7
+   }
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "Wire",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "0.5 mm²",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Red",
+     "size": 2
+    }
+   ],
+   "align": "left",
+   "side": {
+    "type": "icon",
+    "icon": "cable",
+    "pos": "right",
+    "scale": 0.8
+   }
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "Solder",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "0.8 mm, Sn63",
+     "size": 3
+    }
+   ],
+   "side": {
+    "type": "icon",
+    "icon": "soldering iron",
+    "pos": "left",
+    "scale": 0.7
+   }
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "GND",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Black",
+     "size": 2
+    }
+   ],
+   "flag": true
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "+24 V",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Red",
+     "size": 2
+    }
+   ],
+   "flag": true
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "Project",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Name",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "{date}",
+     "size": 3
+    }
+   ],
+   "align": "left",
+   "side": {
+    "type": "icon",
+    "icon": "tools",
+    "pos": "right",
+    "scale": 0.7
+   }
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "To repair",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Fault: ...",
+     "size": 3
+    }
+   ],
+   "side": {
+    "type": "icon",
+    "icon": "wrench spanner",
+    "pos": "left",
+    "scale": 0.8
+   }
+  },
+  {
+   "lines": [
+    {
+     "type": "text",
+     "text": "LiPo",
+     "size": 3
+    },
+    {
+     "type": "text",
+     "text": "Fire risk",
+     "size": 3
+    }
+   ],
+   "upper": true,
+   "invert": true,
+   "margin": 2.5,
+   "side": {
+    "type": "icon",
+    "icon": "fire",
+    "pos": "left",
+    "scale": 0.9
+   }
+  }
+ ]
+}
