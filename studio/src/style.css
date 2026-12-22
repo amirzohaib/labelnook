@@ -86,3 +86,9 @@ dialog::backdrop{background:#0008}
 .align{border-top:1px solid var(--line);padding-top:14px}h3{font-size:15px;margin:0}
 .test{width:100%;image-rendering:pixelated;background:#fff;border-radius:6px;padding:4px;border:1px solid var(--line)}
 .gap{display:flex;align-items:center;gap:6px}.gap input.n{width:62px}
+.wish{min-height:70px;font:500 16px/1.45 Barlow,sans-serif}
+.plain{border:0;margin:8px 0 0;padding:0}.plain summary{font-size:14px;font-weight:500;color:var(--soft);margin-bottom:6px}
+.bad{color:var(--bad)}
+.issues{border:1px solid var(--line);border-radius:9px;background:var(--well);padding:12px 14px;margin-top:14px;overflow-wrap:anywhere}.issues p{margin:0;font-weight:700}.issues ul{margin:6px 0 10px;padding-left:20px}
+.flagged{display:block;color:var(--bad);font-size:13px}
+#ai h2{margin-top:26px}#ai .dh h2{margin-top:0}

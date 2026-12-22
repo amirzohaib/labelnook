@@ -26,12 +26,23 @@ If the print sits off-centre, open **Printer settings**, print the alignment tes
 - **Icons and signs:** over 7,000 searchable icons, which you can turn into warning, prohibition, mandatory or GHS-style signs.
 - **Codes and pictures:** QR codes, Code 128 barcodes, and your own SVG or PNG files.
 - **Series:** number labels automatically, or paste a list from a spreadsheet to get one label per row. If the labels run out, it can continue where it stopped.
+- **Create with AI:** describe the labels you want, copy the instructions into any AI chat, and paste its answer back.
 - **Dates:** `{date}` prints today's date, and `{date+90}` the date 90 days from now.
 - **Library:** save labels in your browser, search them, and export or import them as JSON.
 
 | Print a list | Label library |
 |---|---|
 | ![Printing one label per row of a list](docs/images/batch.png) | ![Saved labels with search and import](docs/images/library.png) |
+
+### Create with AI
+
+![Labels from an AI answer, ready to check and add](docs/images/create-with-ai.png)
+
+1. Click **Create with AI**, say what you need, and copy the instructions. They describe the label format, your label size and the available icons.
+2. Paste them into the AI chat of your choice, then paste its whole answer back into LabelNook.
+3. Check the previews and add the labels. If something doesn't fit, copy the list of problems back to the AI.
+
+LabelNook doesn't contact any AI service itself, so it needs no account or API key.
 
 It follows your system's dark mode:
 
@@ -65,6 +76,7 @@ You need Node.js.
 cd studio
 npm install
 npm run build
+npm test   # optional
 ```
 
 The result is `studio/dist/LabelNook.html`.

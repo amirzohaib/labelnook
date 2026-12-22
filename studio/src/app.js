@@ -1,5 +1,6 @@
 import { setPrintArea, render, paint, calibrate, newDoc, newLine, hasColumns, STEPS } from "./layout.js";
-import { findIcons, iconPath, iconLabel, iconCount, UI } from "./icons.js";
+import { findIcons, iconPath, iconLabel, iconCount, iconNames, closestIcon, UI } from "./icons.js";
+import { instructions, readAnswer, fixRequest } from "./ai.js";
 import { Printer } from "./printer.js";
 
 const $ = (id) => document.getElementById(id);
@@ -389,11 +390,11 @@ const STARTERS = [
 ];
 const SETS = "Other"; // name for labels that came without a set
 const titleOf = (d) => d.lines.filter((l) => l.type === "text" && l.text.trim()).map((l) => l.text.replace("||", " ")).join(", ") || "Untitled";
-function card(name, d, del) {
+function card(name, d, del, note) {
   const c = el("canvas"), go = (img) => paint(c, render(d, { n: "1" }, img));
   c.draw = () => { if (d.side.type === "image" && d.side.img) { const i = new Image(); i.onload = () => go(i); i.src = d.side.img; } else go(null); };
   seen.observe(c); // drawn when scrolled into view, so hundreds of labels open quickly
-  return el("div", { className: "card" }, el("button", { onclick: () => { $("lib").close(); setDoc(JSON.parse(JSON.stringify(d))); } }, c, name), del ? el("button", { className: "del", title: "Delete", "aria-label": `Delete ${name}`, onclick: del }, svg(UI.close)) : null);
+  return el("div", { className: "card" }, el("button", { onclick: () => { $("lib").close(); $("ai").close(); setDoc(JSON.parse(JSON.stringify(d))); } }, c, name, note), del ? el("button", { className: "del", title: "Delete", "aria-label": `Delete ${name}`, onclick: del }, svg(UI.close)) : null);
 }
 const seen = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { seen.unobserve(e.target); e.target.draw(); } }), { rootMargin: "300px" });
 let find = "", inSet = "";
@@ -423,6 +424,73 @@ function library(gone = null) {
   if (!$("lib").open) $("lib").showModal();
 }
 
+/* ---------- create with AI ---------- */
+const AI_FONTS = ["Barlow Condensed", "Barlow", "Zilla Slab", "JetBrains Mono"];
+let answer = "", dropped = new Set(); // kept while the page is open, so closing the window loses nothing
+const loaded = (src) => new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
+/** Copies text; when the browser refuses, shows it selected so it can be copied by hand. */
+async function copyText(text, box, status) {
+  try { await navigator.clipboard.writeText(text); status.textContent = "Copied."; return true; }
+  catch { box.value = text; box.closest("details").open = true; box.focus(); box.select(); status.textContent = "Your browser blocked copying. Copy the selected text yourself."; return false; }
+}
+function aiDialog() {
+  const opt = { len: doc.autoLen ? 30 : doc.len, tape: doc.tape, fonts: AI_FONTS, icons: iconNames, findIcon: closestIcon };
+  const wish = el("textarea", { className: "wish", value: store.get("wish", ""), "aria-label": "What labels do you want?", placeholder: "10 labels for M3 screws, 6 to 30 mm long, countersunk", oninput: () => { store.set("wish", wish.value); show(); } });
+  const text = el("textarea", { readOnly: true, spellcheck: false, "aria-label": "Instructions for the AI" });
+  const show = () => { text.value = instructions(wish.value, opt); };
+  const copied = el("span", { className: "hint", role: "status", style: "margin:0" });
+  const paste = el("textarea", { value: answer, spellcheck: false, "aria-label": "The AI's answer", placeholder: "Paste the AI's whole answer here", onpaste: (e) => {
+    const t = e.clipboardData.getData("text"); if (t.length < 20000) return;
+    e.preventDefault(); paste.setRangeText(t, paste.selectionStart, paste.selectionEnd, "end"); paste.dispatchEvent(new Event("input")); // the browser's own paste takes many seconds for long text
+  }, oninput: () => { answer = paste.value; dropped = new Set(); run++; result.replaceChildren(); clearTimeout(wait); wait = setTimeout(check, 250); } });
+  const result = el("div", {}); let wait = 0, run = 0;
+
+  async function check() {
+    const mine = ++run, r = readAnswer(answer, opt);
+    if (!answer.trim()) return result.replaceChildren();
+    const status = el("span", { className: "hint", role: "status", style: "margin:0" });
+    const manual = el("textarea", { readOnly: true, spellcheck: false, "aria-label": "Message for the AI" });
+    const fix = (list) => el("div", {}, el("div", { className: "row" }, el("button", { className: "box", onclick: () => copyText(fixRequest(list), manual, status) }, svg(UI.copy), "Copy problems for the AI"), status), el("details", { className: "plain" }, el("summary", {}, "Show message"), manual));
+    if (r.error) return result.replaceChildren(el("p", { className: "bad", role: "alert" }, r.error), ...(r.problems.length ? [fix(r.problems)] : []));
+
+    // Draw every label once: only the real layout knows whether the text fits.
+    const items = [];
+    for (const it of r.items) {
+      if (!it.label) { items.push(it); continue; }
+      const d = merge({ ...it.label, tape: opt.tape }), img = d.side.type === "image" ? await loaded(d.side.img) : null;
+      if (mine !== run) return;
+      if (d.side.type === "image" && !img) it.issues.push("The picture can't be opened.");
+      try { items.push({ ...it, d, issues: [...it.issues, ...render(d, {}, img).warnings] }); } catch { items.push({ ...it, label: null, issues: ["This label can't be drawn."] }); }
+      if (items.length % 20 === 0) { await new Promise((ok) => setTimeout(ok)); if (mine !== run) return; }
+    }
+    const list = () => {
+      const left = items.filter((it) => !dropped.has(it.n)), good = left.filter((it) => it.d), name = r.set || "From AI";
+      const all = [...r.problems, ...left.flatMap((it) => it.issues.map((t) => `Label ${it.n}${it.d ? ` (${titleOf(it.d).slice(0, 40)})` : ""}: ${t}`))];
+      const add = el("button", { className: "main", disabled: !good.length, onclick: () => {
+        if (!store.set("library", [...good.map((it) => ({ ...it.d, set: name })), ...store.get("library", [])])) { failed.textContent = "There isn't enough browser storage. Delete some saved labels first."; return; }
+        answer = ""; dropped = new Set(); $("ai").close(); find = ""; inSet = name; library();
+      } }, good.length === 1 ? "Add 1 label" : `Add ${good.length} labels`);
+      const failed = el("span", { className: "bad", role: "alert" });
+      result.replaceChildren(
+        el("h2", {}, "3. Check and add"),
+        el("div", { className: "row" }, add, el("span", { className: "hint", style: "margin:0" }, `They go to My labels, in the set "${name}". Click a label to open it in the designer.`), failed),
+        ...(all.length ? [el("div", { className: "issues" }, el("p", { role: "status" }, all.length === 1 ? "1 thing to check" : `${all.length} things to check`), el("ul", {}, all.slice(0, 8).map((t) => el("li", {}, t)), all.length > 8 ? el("li", {}, `and ${all.length - 8} more`) : null), fix(all))] : []),
+        el("div", { className: "cards" }, good.map((it) => card(titleOf(it.d), it.d, () => { dropped.add(it.n); list(); }, it.issues.length ? el("span", { className: "flagged" }, "Check this one") : null))));
+    };
+    list();
+  }
+
+  show();
+  $("ai").replaceChildren(
+    el("div", { className: "dh" }, el("h2", {}, "Create with AI"), el("button", { className: "icon", "aria-label": "Close", onclick: () => $("ai").close() }, svg(UI.close))),
+    el("p", { className: "hint", style: "margin:0" }, "Works with any AI chat, such as Claude or ChatGPT. You copy the text yourself; LabelNook sends nothing."),
+    el("h2", {}, "1. Say what you need"), wish,
+    el("div", { className: "row", style: "margin-top:8px" }, el("button", { className: "main", onclick: async () => { if (await copyText(text.value, text, copied)) copied.textContent = "Copied. Paste it into your AI chat."; } }, svg(UI.copy), "Copy instructions for AI"), copied),
+    el("details", { className: "plain" }, el("summary", {}, "Show instructions"), text),
+    el("h2", {}, "2. Paste the answer"), paste, result);
+  $("ai").showModal(); check();
+}
+
 /* ---------- wiring ---------- */
 function build() { lines(); side(); seriesUI(); stylePanel(); draw(); }
 for (const [id, ic] of [["undo", UI.undo], ["redo", UI.redo], ["prev", UI.prev], ["next", UI.next], ["less", UI.minus], ["more", UI.plus]]) $(id).append(svg(ic));
@@ -431,6 +499,8 @@ $("prev").onclick = () => { page--; draw(); }; $("next").onclick = () => { page+
 $("new").onclick = () => { setDoc(newDoc({ len: doc.len, tape: doc.tape, font: doc.font })); focusLine(0); };
 $("save").onclick = () => { const m = store.get("library", []); const ok = store.set("library", [doc, ...m.filter((d) => JSON.stringify(d) !== JSON.stringify(doc))]); say(ok ? "Saved to My labels." : "Couldn't save: this browser's storage is full or blocked.", !ok); };
 $("open").onclick = () => library();
+$("make").append(svg(UI.ai), "Create with AI"); $("make").onclick = aiDialog;
+$("ai").addEventListener("click", (e) => { if (e.target === $("ai")) $("ai").close(); });
 $("lib").addEventListener("click", (e) => { if (e.target === $("lib")) $("lib").close(); });
 const setCopies = (n) => { prefs.copies = Math.max(1, Math.min(99, Math.round(n) || 1)); $("copies").value = prefs.copies; changed(); };
 $("copies").value = prefs.copies; $("copies").onchange = (e) => setCopies(+e.target.value);
@@ -446,13 +516,13 @@ $("adders").append(
   el("button", { className: "box", onclick: () => addLine(doc.lines.length, "rule") }, svg(UI.minus), "Divider"),
   el("button", { className: "box", onclick: () => insert("{date}") }, "Insert date"));
 addEventListener("keydown", (e) => {
-  if (!(e.ctrlKey || e.metaKey) || $("lib").open) return; const k = e.key.toLowerCase();
+  if (!(e.ctrlKey || e.metaKey) || $("lib").open || $("ai").open) return; const k = e.key.toLowerCase();
   if (k === "p") { e.preventDefault(); printAll(); } else if (k === "s") { e.preventDefault(); $("save").click(); }
   else if (k === "z") { e.preventDefault(); $(e.shiftKey ? "redo" : "undo").click(); } else if (k === "y") { e.preventDefault(); $("redo").click(); }
 });
 addEventListener("dragover", (e) => { if (e.dataTransfer.types.includes("Files")) e.preventDefault(); });
 addEventListener("drop", (e) => { const f = [...e.dataTransfer.files].find((x) => x.type.startsWith("image/")); if (f) { e.preventDefault(); pickImage(f); } });
-addEventListener("paste", (e) => { const f = [...(e.clipboardData?.files ?? [])].find((x) => x.type.startsWith("image/")); if (f && !$("lib").open) { e.preventDefault(); pickImage(f); } });
+addEventListener("paste", (e) => { const f = [...(e.clipboardData?.files ?? [])].find((x) => x.type.startsWith("image/")); if (f && !$("lib").open && !$("ai").open) { e.preventDefault(); pickImage(f); } });
 addEventListener("beforeunload", commit);
 new ResizeObserver(() => draw()).observe($("stage"));
 

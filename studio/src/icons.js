@@ -24,7 +24,11 @@ for (const k in LABEL_ICONS) if (!LABEL_ICONS[k]) throw new Error("missing icon 
 const ALL = new Map(); // "mdi:hand-wash" -> { words, path }
 for (const row of all) { const [name, words, path] = row.split("|"); ALL.set("mdi:" + name, { words: name.replace(/-/g, " ") + " " + words, path }); }
 export const iconCount = ALL.size;
-export const iconPath = (name) => LABEL_ICONS[name] ?? ALL.get(name)?.path ?? m.mdiHelpCircleOutline;
+const own = (name) => Object.hasOwn(LABEL_ICONS, name);
+export const iconNames = Object.keys(LABEL_ICONS);
+/** The icon with this name, or the closest one for a word. Null when nothing fits. */
+export const closestIcon = (name) => (own(name) || ALL.has(name) ? name : ALL.has("mdi:" + name) ? "mdi:" + name : findIcons(name.replace(/^mdi:/, "").replace(/-/g, " "))[0] ?? null);
+export const iconPath = (name) => (own(name) ? LABEL_ICONS[name] : null) ?? ALL.get(name)?.path ?? m.mdiHelpCircleOutline;
 export const iconLabel = (name) => name.replace(/^mdi:/, "").replace(/-/g, " ");
 /** Hand-picked icons first, then the full set; names that start with the search word come before looser matches. */
 export function findIcons(query) {
@@ -40,5 +44,5 @@ export const UI = {
   left: m.mdiFormatAlignLeft, center: m.mdiFormatAlignCenter, right: m.mdiFormatAlignRight, justify: m.mdiFormatAlignJustify,
   vtop: m.mdiFormatVerticalAlignTop, vmid: m.mdiFormatVerticalAlignCenter, vbot: m.mdiFormatVerticalAlignBottom, veven: m.mdiDistributeVerticalCenter,
   undo: m.mdiUndo, redo: m.mdiRedo, bt: m.mdiBluetooth, print: m.mdiPrinter, folder: m.mdiFolderOutline, save: m.mdiContentSaveOutline,
-  prev: m.mdiChevronLeft, next: m.mdiChevronRight, minus: m.mdiMinus, barcode: m.mdiBarcode, text: m.mdiFormatText, download: m.mdiDownload, copy: m.mdiContentCopy,
+  prev: m.mdiChevronLeft, next: m.mdiChevronRight, minus: m.mdiMinus, barcode: m.mdiBarcode, text: m.mdiFormatText, download: m.mdiDownload, copy: m.mdiContentCopy, ai: m.mdiCreation,
 };
