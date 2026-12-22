@@ -6,10 +6,12 @@ An unofficial label designer for the **Fichero D11s** Bluetooth label printer (s
 
 This is an unofficial fork of [0xMH/fichero-printer](https://github.com/0xMH/fichero-printer), which worked out the printer's Bluetooth protocol. This fork adds a new line-based designer on top of it.
 
+**[Open LabelNook in your browser](https://amirzohaib.github.io/labelnook/)**, or download it to use it offline.
+
 ## Get started
 
-1. Download [`LabelNook.html`](studio/dist/LabelNook.html) (use the **Download raw file** button).
-2. Open it in Chrome or Edge on a computer with Bluetooth. Firefox and Safari can't print, because they don't support Web Bluetooth.
+1. Open the [web version](https://amirzohaib.github.io/labelnook/), or download [`LabelNook.html`](studio/dist/LabelNook.html) (use the **Download raw file** button).
+2. Use Chrome or Edge on a computer with Bluetooth. Firefox and Safari can't print, because they don't support Web Bluetooth. Chrome on Android supports it too, but printing from a phone is untested.
 3. Turn the printer on, and close the Fichero app on your phone so it lets go of the printer.
 4. Click **Connect printer** and pick the device starting with `FICHERO` or `D11s`.
 
@@ -53,7 +55,7 @@ Download a file from [`studio/templates`](studio/templates), then choose **My la
 
 - Made for the **D11s**, with 14 mm wide labels. Other Fichero printers are untested, and some use different commands.
 - The alignment defaults were measured on one printer, so yours may need a small correction.
-- Labels are stored in your browser. Clearing its site data deletes them, so use **Export** for a backup.
+- Labels are stored in your browser, also when you use the web version, and are not uploaded. The web version and the downloaded file keep separate lists. Clearing its site data deletes them, so use **Export** for a backup.
 
 ## Build it yourself
 
