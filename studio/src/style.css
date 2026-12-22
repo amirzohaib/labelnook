@@ -92,3 +92,7 @@ dialog::backdrop{background:#0008}
 .issues{border:1px solid var(--line);border-radius:9px;background:var(--well);padding:12px 14px;margin-top:14px;overflow-wrap:anywhere}.issues p{margin:0;font-weight:700}.issues ul{margin:6px 0 10px;padding-left:20px}
 .flagged{display:block;color:var(--bad);font-size:13px}
 #ai h2{margin-top:26px}#ai .dh h2{margin-top:0}
+#mode{margin-bottom:20px}#textpart h2{margin-top:0}
+#sidehead{margin-top:26px}#textpart[hidden]+#sidehead{margin-top:0}
+#side .f{margin-bottom:0}
+#sticker.grab{cursor:grab;touch-action:none;user-select:none}#sticker.grab:active{cursor:grabbing}

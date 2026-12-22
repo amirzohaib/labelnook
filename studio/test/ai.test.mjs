@@ -65,3 +65,8 @@ test("hostile input stays fast", () => {
 test("instructions carry the request and the label size", () => {
   const t = instructions("ten screws", { ...opt, len: 40 }); assert.match(t, /ten screws/); assert.match(t, /40 x 14 mm/); assert.match(fixRequest(["x"]), /- x/);
 });
+test("a picture-only label from an export is kept", () => {
+  const it = one({ only: true, lines: [{ type: "text", text: "" }], side: { type: "image", img: "data:image/png;base64,AAAA", photo: true, cover: false, x: 0.2, zoom: 9, bright: 10 } });
+  assert.equal(it.issues.length, 1); assert.equal(it.label.side.zoom, 4); assert.equal(it.label.only, true); assert.equal(it.label.side.cover, false); assert.equal(it.label.side.x, 0.2);
+  assert.equal(one({ only: true, lines: [{ text: "a" }] }).label.only, false);
+});

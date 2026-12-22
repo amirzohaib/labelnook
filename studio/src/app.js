@@ -91,6 +91,7 @@ function draw() {
   const st = $("stage"), len = shown.w / 8;
   const mm = Math.max(1.5, Math.min((st.clientWidth - RX - 32) / len, (st.clientHeight - RY - 56) / doc.tape, 15));
   st.style.setProperty("--mm", mm + "px");
+  $("sticker").classList.toggle("grab", movable());
   paint($("preview"), shown);
   $("preview").style.width = len * mm + "px"; $("preview").style.height = 12 * mm + "px";
   $("sticker").style.width = len * mm + "px"; $("sticker").style.height = Math.max(12, doc.tape) * mm + "px";
@@ -113,7 +114,7 @@ function draw() {
 const blank = () => !shown.px.some(Boolean);
 function bar(rs = rows()) {
   const total = (resumeAt ? rs.length * prefs.copies - resumeAt : rs.length * prefs.copies);
-  const m = msg ?? (shown?.warnings[0] ? { bad: true, text: shown.warnings[0] } : { text: "" });
+  const m = msg ?? (shown?.warnings[0] ? { bad: true, text: shown.warnings[0] } : { text: doc.only && doc.side.type === "image" && !doc.side.img ? "Choose a photo to print." : "" });
   $("msg").textContent = m.text; $("msg").className = m.bad ? "bad" : "";
   $("print").replaceChildren(svg(UI.print), busy ? "Printing…" : resumeAt ? `Continue (${total} left)` : total > 1 ? `Print ${total} labels` : "Print");
   $("print").disabled = busy || !printer.supported || blank();
@@ -197,10 +198,51 @@ function insert(token) {
   lines(); changed(); focusLine(i, false); $("lines").children[i].querySelector("input").setSelectionRange(p + token.length, p + token.length);
 }
 
+/* ---------- text or only a picture ---------- */
+let sideBefore = "none"; // what was beside the text before switching to a picture
+function modeUI() {
+  $("mode").replaceChildren(seg("What is on the label", [[false, "Text"], [true, "Only a picture"]], () => doc.only, (v) => {
+    if (v === doc.only) return;
+    doc.only = v;
+    if (v) { sideBefore = doc.side.type; doc.side.type = "image"; } else if (doc.side.type === "image" && !doc.side.img) doc.side.type = sideBefore;
+    loadImage(); layoutUI(); side(); stylePanel(); changed();
+  }));
+  layoutUI();
+}
+function layoutUI() { $("textpart").hidden = doc.only; $("sidehead").textContent = doc.only ? "Picture" : "Beside the text"; }
+
 /* ---------- beside the text ---------- */
+const ZOOM = [0.2, 4];
+/** The picture's position as seen on the label: turning the label swaps the axes. */
+function onScreen() {
+  const s = doc.side, of = (k, back) => (v) => (v === undefined ? (back ? 1 - s[k] : s[k]) : (s[k] = Math.max(0, Math.min(1, back ? 1 - v : v))));
+  return doc.turn === 90 ? { x: of("y", true), y: of("x") } : doc.turn === 270 ? { x: of("y"), y: of("x", true) } : { x: of("x"), y: of("y") };
+}
+const movable = () => doc.only && doc.side.type === "image" && !!image;
+/** Drag, pinch and scroll on the label itself. */
+function pictureGestures() {
+  const box = $("sticker"), down = new Map(); let wait = 0;
+  const settle = () => { clearTimeout(wait); wait = setTimeout(() => { if (doc.only) side(); }, 200); };
+  const zoom = (k) => { doc.side.zoom = Math.max(ZOOM[0], Math.min(ZOOM[1], doc.side.zoom * k)); changed(); settle(); };
+  const spread = () => { const [a, b] = [...down.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
+  box.addEventListener("pointerdown", (e) => { if (!movable() || (e.pointerType === "mouse" && e.button)) return; e.preventDefault(); box.setPointerCapture(e.pointerId); down.set(e.pointerId, { x: e.clientX, y: e.clientY }); });
+  box.addEventListener("pointermove", (e) => {
+    const was = down.get(e.pointerId); if (!was || !movable()) return;
+    const before = down.size === 2 ? spread() : 0; down.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (down.size === 2) { if (before > 10) zoom(spread() / before); return; }
+    if (down.size > 2 || !shown.pic) return;
+    const dot = $("preview").clientWidth / shown.w, at = onScreen(), [w, h] = doc.turn ? [shown.pic.h, shown.pic.w] : [shown.pic.w, shown.pic.h];
+    if (Math.abs(w) > 1) at.x(at.x() + (e.clientX - was.x) / dot / w);
+    if (Math.abs(h) > 1) at.y(at.y() + (e.clientY - was.y) / dot / h);
+    changed(); settle();
+  });
+  for (const t of ["pointerup", "pointercancel"]) box.addEventListener(t, (e) => down.delete(e.pointerId));
+  box.addEventListener("wheel", (e) => { if (!movable()) return; e.preventDefault(); zoom(Math.exp(-Math.max(-100, Math.min(100, e.deltaY)) / 500)); }, { passive: false });
+}
+const slider = (label, min, max, get, set, unit) => range(label, min, max, 1, get, set, unit);
 function side() {
-  const s = doc.side, set = (k) => (v) => { s[k] = v; changed(); };
-  const kids = [seg("Beside the text", [["none", "Nothing"], ["icon", "Icon"], ["qr", "QR code"], ["image", "Picture"]], () => s.type, (v) => { s.type = v; loadImage(); side(); changed(); })];
+  const s = doc.side, only = doc.only, set = (k) => (v) => { s[k] = v; changed(); };
+  const kids = [seg(only ? "Picture" : "Beside the text", only ? [["image", "Photo or picture"], ["icon", "Icon"], ["qr", "QR code"]] : [["none", "Nothing"], ["icon", "Icon"], ["qr", "QR code"], ["image", "Picture"]], () => s.type, (v) => { s.type = v; loadImage(); side(); if (only) stylePanel(); changed(); })];
   if (s.type === "icon") {
     const grid = el("div", { className: "icons" }), note = el("p", { className: "hint", style: "margin:6px 0 0" });
     const list = (q = "") => { const found = findIcons(q), hit = found.slice(0, 160);
@@ -212,18 +254,30 @@ function side() {
   if (s.type === "qr") kids.push(el("input", { type: "text", value: s.qr, placeholder: "Link or text for the QR code", "aria-label": "QR code content", oninput: (e) => { s.qr = e.target.value; changed(); } }));
   if (s.type === "image") {
     const f = el("input", { type: "file", accept: "image/*,.svg", hidden: true, onchange: () => f.files[0] && pickImage(f.files[0]) });
-    kids.push(el("div", { className: "row" }, f, el("button", { className: "box", onclick: () => f.click() }, s.img ? "Change picture" : "Choose picture"), check("Photo shading", () => s.photo, set("photo")), el("span", { className: "hint", style: "margin:0" }, "Off is sharper for icons and logos. SVG and PNG files work; you can also drop or paste one here.")));
+    const pick = el("button", { className: only && !s.img ? "main" : "box", onclick: () => f.click() }, s.img ? "Change picture" : only ? "Choose a photo" : "Choose picture");
+    kids.push(el("div", { className: "row" }, f, pick, check("Photo shading", () => s.photo, (v) => { s.photo = v; side(); changed(); }), el("span", { className: "hint", style: "margin:0" }, "Off is sharper for icons and logos. SVG and PNG files work; you can also drop or paste one here.")));
+    if (only && s.img) {
+      const at = onScreen();
+      kids.push(field("Fit", el("div", { className: "row" }, [["Fill the label", true], ["Show all of it", false]].map(([t, v]) => el("button", { className: "box", onclick: () => { s.cover = v; s.zoom = 1; s.x = s.y = 0.5; side(); changed(); } }, t)))),
+        field("Size", slider("Picture size", ZOOM[0] * 100, ZOOM[1] * 100, () => Math.round(s.zoom * 100), (v) => { s.zoom = v / 100; changed(); }, "%")),
+        field("Left, right", slider("Move left or right", 0, 100, () => Math.round(at.x() * 100), (v) => { at.x(v / 100); changed(); }, "%")),
+        field("Up, down", slider("Move up or down", 0, 100, () => Math.round(at.y() * 100), (v) => { at.y(v / 100); changed(); }, "%")),
+        el("p", { className: "hint", style: "margin:0" }, "You can also drag the photo on the label, and scroll or pinch to resize it."));
+    }
+    if (s.img && s.photo) kids.push(field("Brightness", slider("Brightness", -50, 50, () => s.bright, set("bright"), "")));
   }
-  if (s.type !== "none") kids.push(el("div", { className: "row" }, seg("Position", [["left", "Left"], ["right", "Right"]], () => s.pos, set("pos")), el("div", { style: "flex:1;min-width:160px" }, range("Size", 0.4, 1, 0.05, () => s.scale, set("scale"), "×"))));
+  if (only && s.type !== "image") kids.push(field("Size", range("Size", 0.4, 1, 0.05, () => s.scale, set("scale"), "×")));
+  else if (!only && s.type !== "none") kids.push(el("div", { className: "row" }, seg("Position", [["left", "Left"], ["right", "Right"]], () => s.pos, set("pos")), el("div", { style: "flex:1;min-width:160px" }, range("Size", 0.4, 1, 0.05, () => s.scale, set("scale"), "×"))));
   $("side").className = "stack"; $("side").style.marginTop = 0; $("side").replaceChildren(...kids);
 }
 async function pickImage(file) {
   try {
     const isSvg = /svg/.test(file.type), b = new Image(), url = URL.createObjectURL(file);
     b.src = url; await b.decode();
-    const bw = b.naturalWidth || 480, bh = b.naturalHeight || 480, k = (isSvg ? 1 : Math.min(1, 480 / Math.max(bw, bh))) * (isSvg ? 480 / Math.max(bw, bh) : 1);
+    const most = doc.only ? 800 : 480, bw = b.naturalWidth || 480, bh = b.naturalHeight || 480, k = (isSvg ? 1 : Math.min(1, most / Math.max(bw, bh))) * (isSvg ? most / Math.max(bw, bh) : 1);
     const c = el("canvas", { width: Math.max(1, bw * k), height: Math.max(1, bh * k) }), x = c.getContext("2d");
-    x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(b, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+    x.imageSmoothingQuality = "high"; x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(b, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+    Object.assign(doc.side, { zoom: 1, x: 0.5, y: 0.5, bright: 0 });
     if (isSvg) doc.side.photo = false;
     doc.side.type = "image"; doc.side.img = isSvg ? c.toDataURL("image/png") : c.toDataURL("image/jpeg", 0.9); loadImage(); side(); changed();
   } catch { say("That file couldn't be opened as a picture.", true); }
@@ -258,15 +312,15 @@ function stylePanel() {
   const p = (k) => [() => prefs[k], (v) => { prefs[k] = v; changed(); }];
   $("style").replaceChildren(...[
     el("h2", {}, "Label"),
-    field("Length", el("div", { style: "width:100%" }, seg("Length", [[30, "30"], [40, "40"], [50, "50"], ["custom", "Other"], ["auto", "Auto"]], () => std, (v) => { doc.autoLen = v === "auto"; if (doc.autoLen) { doc.flag = false; doc.turn = 0; } if (typeof v === "number") doc.len = v; else if (v === "custom" && [30, 40, 50].includes(doc.len)) doc.len += 5; stylePanel(); changed(); }))),
+    field("Length", el("div", { style: "width:100%" }, seg("Length", [[30, "30"], [40, "40"], [50, "50"], ["custom", "Other"], ["auto", "Auto"]], () => std, (v) => { doc.autoLen = v === "auto"; if (doc.autoLen) { doc.flag = false; doc.turn = 0; } if (typeof v === "number") doc.len = v; else if (v === "custom" && [30, 40, 50].includes(doc.len)) doc.len += 5; side(); stylePanel(); changed(); }))),
     std === "custom" ? field("", num("Length in mm", ...[() => doc.len, (v) => { if (v >= 10 && v <= 200) { doc.len = v; changed(); } }], { min: 10, max: 200 }), "mm") : null,
     doc.autoLen ? el("p", { className: "hint", style: "margin:0 0 10px" }, "Grows with the text. Only for continuous tape; set the paper type below.") : null,
-    field("Text runs", seg("Text runs", [[0, "Along"], [90, "Turned right"], [270, "Turned left"]], () => doc.turn, (v) => { doc.turn = v; if (v) doc.autoLen = false; stylePanel(); changed(); })),
+    field(doc.only ? "Turn" : "Text runs", seg(doc.only ? "Turn" : "Text runs", [[0, doc.only ? "Not turned" : "Along"], [90, "Turned right"], [270, "Turned left"]], () => doc.turn, (v) => { doc.turn = v; if (v) doc.autoLen = false; stylePanel(); if (doc.only) side(); changed(); })),
     field("Border", seg("Border", [["none", "None"], ["thin", "Thin"], ["thick", "Thick"], ["round", "Round"]], ...D("frame"))),
-    field("Side margin", range("Side margin", 0, 6, 0.5, ...D("margin"), " mm")),
-    check("White text on black", ...D("invert")),
-    doc.autoLen ? null : check("Cable flag (same text on both halves)", ...D("flag")),
-    el("h2", {}, "Text"),
+    doc.only && doc.side.type === "image" ? null : field("Side margin", range("Side margin", 0, 6, 0.5, ...D("margin"), " mm")),
+    check(doc.only ? "Swap black and white" : "White text on black", ...D("invert")),
+    doc.autoLen ? null : check(doc.only ? "Cable flag (same picture on both halves)" : "Cable flag (same text on both halves)", ...D("flag")),
+    ...(doc.only ? [] : [el("h2", {}, "Text"),
     field("List", seg("List", [["none", "None"], ["dot", "•"], ["dash", "–"], ["number", "1."], ["check", "☐"]], () => doc.list, (v) => { doc.list = v; stylePanel(); changed(); })),
     doc.list !== "none" ? check("First line is a heading", ...D("heading")) : null,
     field("Font", sel),
@@ -276,7 +330,7 @@ function stylePanel() {
     doc.fit === "fixed" ? field("Font size", range("Font size", 12, 110, 1, ...D("fixed"), " px")) : null,
     field("Left to right", seg("Left to right", [["left", "Left", UI.left], ["center", "Centre", UI.center], ["right", "Right", UI.right], ["justify", "Edge to edge", UI.justify]], () => doc.align, (v) => { doc.align = v; for (const l of doc.lines) l.align = null; lines(); changed(); })),
     field("Top to bottom", seg("Top to bottom", [["even", "Equal spacing", UI.veven], ["top", "Top", UI.vtop], ["middle", "Middle", UI.vmid], ["bottom", "Bottom", UI.vbot]], ...D("valign"))),
-    field("Smallest gap", range("Smallest gap between lines", 0, 24, 1, ...D("gap"), " px")),
+    field("Smallest gap", range("Smallest gap between lines", 0, 24, 1, ...D("gap"), " px"))]),
     el("details", { open: !!adv }, el("summary", {}, "Printer settings"),
       field("Darkness", seg("Darkness", [[0, "Light"], [1, "Normal"], [2, "Dark"]], ...p("density"))),
       field("Paper", seg("Paper", [[0, "Labels"], [1, "Black mark"], [2, "Continuous"]], ...p("paper"))),
@@ -389,7 +443,7 @@ const STARTERS = [
   ["Shelf heading", () => newDoc({ frame: "round", upper: true, lines: [newLine("Electronics"), newLine("", { type: "rule" }), newLine("Cables and plugs", { size: 2 })] })],
 ];
 const SETS = "Other"; // name for labels that came without a set
-const titleOf = (d) => d.lines.filter((l) => l.type === "text" && l.text.trim()).map((l) => l.text.replace("||", " ")).join(", ") || "Untitled";
+const titleOf = (d) => d.only ? { image: "Photo", icon: iconLabel(d.side.icon), qr: "QR code" }[d.side.type] ?? "Untitled" : d.lines.filter((l) => l.type === "text" && l.text.trim()).map((l) => l.text.replace("||", " ")).join(", ") || "Untitled";
 function card(name, d, del, note) {
   const c = el("canvas"), go = (img) => paint(c, render(d, { n: "1" }, img));
   c.draw = () => { if (d.side.type === "image" && d.side.img) { const i = new Image(); i.onload = () => go(i); i.src = d.side.img; } else go(null); };
@@ -492,7 +546,7 @@ function aiDialog() {
 }
 
 /* ---------- wiring ---------- */
-function build() { lines(); side(); seriesUI(); stylePanel(); draw(); }
+function build() { modeUI(); lines(); side(); seriesUI(); stylePanel(); draw(); }
 for (const [id, ic] of [["undo", UI.undo], ["redo", UI.redo], ["prev", UI.prev], ["next", UI.next], ["less", UI.minus], ["more", UI.plus]]) $(id).append(svg(ic));
 $("undo").onclick = () => travel(past, future); $("redo").onclick = () => travel(future, past);
 $("prev").onclick = () => { page--; draw(); }; $("next").onclick = () => { page++; draw(); };
@@ -505,6 +559,7 @@ $("lib").addEventListener("click", (e) => { if (e.target === $("lib")) $("lib").
 const setCopies = (n) => { prefs.copies = Math.max(1, Math.min(99, Math.round(n) || 1)); $("copies").value = prefs.copies; changed(); };
 $("copies").value = prefs.copies; $("copies").onchange = (e) => setCopies(+e.target.value);
 $("less").onclick = () => setCopies(prefs.copies - 1); $("more").onclick = () => setCopies(prefs.copies + 1);
+pictureGestures();
 $("print").onclick = printAll;
 $("one").onclick = () => { const p = page, n = prefs.copies; const l = all().slice(p * n, p * n + n); resumeAt = 0; printJob(l).then(() => { resumeAt = 0; bar(); }); };
 $("stop").onclick = () => { job?.abort(); say("Stopping after this label…"); };

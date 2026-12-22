@@ -9,7 +9,7 @@ const ENUM = {
   type: ["text", "code", "rule"], side: ["none", "icon", "qr", "image"], pos: ["left", "right"], shape: ["none", "warn", "ban", "must", "ghs", "square"],
 };
 const NUMBER = { len: [10, 200], margin: [0, 6], gap: [0, 24], fixed: [12, 110] };
-const YESNO = ["bold", "italic", "upper", "invert", "flag", "heading"];
+const YESNO = ["bold", "italic", "upper", "invert", "flag", "heading", "only"];
 const EXPORTED = ["id", "name", "tape", "autoLen", "set"]; // in every export; set by the app, so dropped without comment
 
 /* ---------- instructions ---------- */
@@ -192,12 +192,13 @@ function readLabel(src, opt, say) {
         else { side.qr = t; ok = true; }
       }
       if (type === "image") { // only pictures that are inside the text, never a web address
-        if (typeof s.img === "string" && s.img.length <= LIMITS.img && /^data:image\/(png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(s.img)) { side.img = s.img; side.photo = s.photo === true; ok = true; }
+        if (typeof s.img === "string" && s.img.length <= LIMITS.img && /^data:image\/(png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(s.img)) { side.img = s.img; side.photo = s.photo === true; if (typeof s.cover === "boolean") side.cover = s.cover; for (const [k, r] of [["zoom", [0.2, 4]], ["x", [0, 1]], ["y", [0, 1]]]) if (s[k] != null) set(side, k, within(s[k], r, k)); if (s.bright != null) set(side, "bright", within(s.bright, [-50, 50], "bright")); ok = true; }
         else say("Pictures can't be loaded from an answer. Use an icon instead.");
       }
       if (ok) out.side = side;
     }
   }
+  if (out.only && !out.side) out.only = false;
   if (!out.side && !out.lines.some((l) => l.type !== "rule" && l.text.trim())) { say("There is nothing to print on this label."); return null; }
   if (!out.lines.length) out.lines.push({ type: "text", text: "" });
   out.len ??= opt.len;

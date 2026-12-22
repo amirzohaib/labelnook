@@ -25,6 +25,7 @@ If the print sits off-centre, open **Printer settings**, print the alignment tes
 - **Layouts:** bullet, numbered and checkbox lists, text turned left or right, left and right columns, write-on lines, borders, white on black, and cable flags.
 - **Icons and signs:** over 7,000 searchable icons, which you can turn into warning, prohibition, mandatory or GHS-style signs.
 - **Codes and pictures:** QR codes, Code 128 barcodes, and your own SVG or PNG files.
+- **Photo labels:** choose **Only a picture** to print a photo without text. Drag it on the label to move it, scroll or pinch to resize it, and turn or brighten it if needed.
 - **Series:** number labels automatically, or paste a list from a spreadsheet to get one label per row. If the labels run out, it can continue where it stopped.
 - **Create with AI:** describe the labels you want, copy the instructions into any AI chat, and paste its answer back.
 - **Dates:** `{date}` prints today's date, and `{date+90}` the date 90 days from now.

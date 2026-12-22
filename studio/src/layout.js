@@ -18,8 +18,9 @@ export const newDoc = (o = {}) => ({
   font: "Barlow Condensed", bold: true, italic: false, upper: false,
   fit: "fill", fixed: 32, gap: 6, align: "center", valign: "even", frame: "none", invert: false,
   turn: 0, list: "none", heading: false,
+  only: false, // true: just the picture, icon or QR code; the lines are kept but not printed
   lines: [newLine("")],
-  side: { type: "none", pos: "left", icon: "screw countersunk", shape: "none", qr: "", img: null, photo: true, scale: 1 },
+  side: { type: "none", pos: "left", icon: "screw countersunk", shape: "none", qr: "", img: null, photo: true, scale: 1, cover: true, zoom: 1, x: 0.5, y: 0.5, bright: 0 },
   ...o,
 });
 
@@ -139,13 +140,22 @@ function drawText(ctx, doc, line, m, x0, y0, W) {
   put(p, align === "left" ? x0 : align === "right" ? x0 + W - p.w : x0 + (W - p.w) / 2);
 }
 
-function ditherImage(img, w, h, photo) {
+/** place: [x, y, w, h] of the picture inside w x h; the rest stays white. bright: -50 to 50. Placed photos use the full range from black to white. */
+function ditherImage(img, w, h, photo, { place, bright = 0 } = {}) {
   const c = document.createElement("canvas"); c.width = w; c.height = h;
   const x = c.getContext("2d");
-  x.fillStyle = "#fff"; x.fillRect(0, 0, w, h); x.drawImage(img, 0, 0, w, h);
+  x.fillStyle = "#fff"; x.fillRect(0, 0, w, h);
+  if (place) { x.imageSmoothingQuality = "high"; x.drawImage(img, ...place); } else x.drawImage(img, 0, 0, w, h);
+  const [L, T, R, B] = place ? [Math.max(0, Math.round(place[0])), Math.max(0, Math.round(place[1])), Math.min(w, Math.round(place[0] + place[2])), Math.min(h, Math.round(place[1] + place[3]))] : [0, 0, w, h];
   const d = x.getImageData(0, 0, w, h), g = new Float32Array(w * h);
   for (let i = 0; i < g.length; i++) g[i] = 0.3 * d.data[i * 4] + 0.59 * d.data[i * 4 + 1] + 0.11 * d.data[i * 4 + 2];
-  for (let yy = 0; yy < h; yy++) for (let xx = 0; xx < w; xx++) {
+  if (photo && place) {
+    const s = []; for (let yy = T; yy < B; yy++) for (let xx = L; xx < R; xx++) s.push(g[yy * w + xx]);
+    s.sort((a, b) => a - b); const lo = s[Math.floor(s.length * 0.01)], hi = s[Math.floor(s.length * 0.99)];
+    if (hi - lo > 20) for (let i = 0; i < g.length; i++) g[i] = Math.max(0, Math.min(255, ((g[i] - lo) * 255) / (hi - lo)));
+  }
+  if (bright) for (let i = 0; i < g.length; i++) g[i] = 255 * (g[i] / 255) ** (2 ** (-bright / 25));
+  for (let yy = T; yy < B; yy++) for (let xx = L; xx < R; xx++) {
     const i = yy * w + xx, v = g[i] < 128 ? 0 : 255, e = g[i] - v;
     d.data[i * 4] = d.data[i * 4 + 1] = d.data[i * 4 + 2] = v;
     if (!photo) continue;
@@ -167,14 +177,14 @@ function iconInk(name) {
   return (inkCache[name] = { x: a / 4, y: b / 4, w: (r - a) / 4, h: (q - b) / 4 });
 }
 
-/** Returns {w, h, px, warnings, limited}. image: a loaded HTMLImageElement or null. */
+/** Returns {w, h, px, warnings, limited, pic}. pic: how far a picture on its own can move, in dots (negative when it is larger than the space). image: a loaded HTMLImageElement or null. */
 export function render(doc, vars = {}, image = null) {
   const warnings = [], keep = [], limited = {};
   let cols = vars.cols;
   // A list without {1} {2} placeholders simply fills the lines top to bottom.
   const direct = cols && !hasColumns(doc);
   let ti = 0;
-  const lines = doc.lines.map((l) => {
+  const lines = (doc.only ? [] : doc.lines).map((l) => {
     let s = l.text;
     if (direct && l.type !== "rule") s = cols[ti++] ?? "";
     s = fill(s, vars);
@@ -186,14 +196,15 @@ export function render(doc, vars = {}, image = null) {
   }).filter((l) => l.type === "rule" || l.field || l.str.trim());
   let no = 0, texts = 0;
   if (doc.list !== "none") for (const l of lines) if (l.type === "text" && !(doc.heading && texts++ === 0)) { l.mark = doc.list; l.no = ++no; }
-  if (direct && cols.length > ti) warnings.push(`Your list has ${cols.length} columns but the label has ${ti} ${ti === 1 ? "line" : "lines"}. Add lines to show them all.`);
+  if (direct && !doc.only && cols.length > ti) warnings.push(`Your list has ${cols.length} columns but the label has ${ti} ${ti === 1 ? "line" : "lines"}. Add lines to show them all.`);
   const content = lines.some((l) => l.type !== "rule") ? lines : [];
 
   const fr = { none: 0, thin: 2, thick: 5, round: 3 }[doc.frame];
   // Turned text is laid out on an upright page (as wide as the print head, as tall as the label) and rotated at the end.
   const turn = doc.turn || 0, strip = (doc.tape * DPMM - H) / 2;
   const offX = turn ? trim : lead, offY = turn ? lead : trim;
-  const inY = offY + (fr ? fr + 4 : 0), inX = Math.max(Math.round(doc.margin * DPMM) - (turn ? strip : 0), offX + (fr ? fr + (turn ? 4 : 6) : 0));
+  const alone = doc.only && doc.side.type === "image"; // a picture on its own uses everything the printer can reach
+  const inY = offY + (alone ? fr : fr ? fr + 4 : 0), inX = alone ? offX + fr : Math.max(Math.round(doc.margin * DPMM) - (turn ? strip : 0), offX + (fr ? fr + (turn ? 4 : 6) : 0));
   const full = Math.round(doc.len * DPMM), fold = doc.flag ? 5 * DPMM : 0;
   const auto = doc.autoLen && !doc.flag && !turn;
   const along = doc.flag ? Math.floor((full - fold) / 2) : full;
@@ -201,7 +212,7 @@ export function render(doc, vars = {}, image = null) {
   const boxH = PH - 2 * inY, edge = fr ? 0 : turn ? lead : Math.max(0, strip + trim);
 
   // Icon, QR code or picture beside the text
-  let side = null;
+  let side = null, pic = null;
   const signed = doc.side.type === "icon" && doc.side.shape && doc.side.shape !== "none";
   if (signed) image = sign(doc.side.shape, doc.side.icon);
   const S = signed ? { ...doc.side, type: "image", photo: false } : doc.side, maxSide = turn ? panel - 2 * inX : content.length && !auto ? Math.floor((panel - 2 * inX) * 0.5) : auto ? 9999 : panel - 2 * inX;
@@ -222,7 +233,13 @@ export function render(doc, vars = {}, image = null) {
       } catch { warnings.push("That's too much text for a QR code."); }
     }
   }
-  if (S.type === "image" && image) {
+  if (S.type === "image" && image && alone) {
+    // Size and position are relative to the space: x and y run from 0 (left, top) to 1 (right, bottom), for pictures larger and smaller than it.
+    const iw = image.naturalWidth ?? image.width, ih = image.naturalHeight ?? image.height, bh = boxH, room = auto ? 1600 - 2 * inX : panel - 2 * inX;
+    const f = (auto ? bh / ih : S.cover ? Math.max(room / iw, bh / ih) : Math.min(room / iw, bh / ih)) * S.zoom, pw = iw * f, ph = ih * f, bw = auto ? Math.max(1, Math.round(Math.min(room, pw))) : room;
+    pic = { w: bw - pw, h: bh - ph };
+    side = { w: bw, h: bh, place: [pic.w * S.x, pic.h * S.y, pw, ph] };
+  } else if (S.type === "image" && image) {
     const f = Math.min((sideH * S.scale) / (image.naturalHeight ?? image.height), maxSide / (image.naturalWidth ?? image.width));
     side = { w: Math.max(1, Math.round((image.naturalWidth ?? image.width) * f)), h: Math.max(1, Math.round((image.naturalHeight ?? image.height) * f)) };
   }
@@ -249,7 +266,7 @@ export function render(doc, vars = {}, image = null) {
       for (let r = 0; r < side.n; r++) for (let q = 0; q < side.n; q++) if (side.q.isDark(r, q)) ctx.fillRect(x + q * side.mod, y + r * side.mod, side.mod, side.mod);
       keep.push([x - 4, y - 4, side.w + 8, side.h + 8]);
     }
-    if (S.type === "image") { const im = ditherImage(image, side.w, side.h, S.photo); ctx.drawImage(im, x, y); }
+    if (S.type === "image") { const im = ditherImage(image, side.w, side.h, S.photo, { place: side.place, bright: signed ? 0 : S.bright }); ctx.drawImage(im, x, y); }
   }
   content.forEach((l, i) => {
     const m = ms[i], y = ty + m.y;
@@ -280,7 +297,7 @@ export function render(doc, vars = {}, image = null) {
     for (let y = 0; y < H; y++) { const row = px.subarray(y * W, (y + 1) * W); o.set(row, y * full); o.set(row, y * full + full - W); }
     px = o;
   }
-  return { w: outW, h: H, px, warnings: [...new Set(warnings)], limited };
+  return { w: outW, h: H, px, warnings: [...new Set(warnings)], limited, pic };
 }
 
 /** Apply printer calibration right before printing. */
